@@ -9,6 +9,7 @@ import {
   LayoutDashboard, ClipboardList, Boxes, ChartNoAxesCombined, Settings, LogOut,
   CircleUserRound, Salad, ScanLine, Smartphone, ReceiptText, RefreshCw, Sun, Moon, Camera, CameraOff
 } from 'lucide-react'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
 
 const STORE = {
   menu: 'smartdine_menu_v1',
@@ -62,8 +63,7 @@ function App() {
 useEffect(() => {
   const loadMenu = async () => {
     try {
-      const response = await fetch('http://localhost:8080/api/dishes')
-
+const response = await fetch(`${API_BASE_URL}/api/dishes`)
       if (!response.ok) {
         throw new Error('Failed to load dishes')
       }
@@ -116,8 +116,7 @@ const [serviceRequests, setServiceRequests] = useStoredState(
 useEffect(() => {
   const loadBackendOrders = async () => {
     try {
-      const response = await fetch('http://localhost:8080/api/orders')
-
+const response = await fetch(`${API_BASE_URL}/api/orders`)
       if (!response.ok) {
         throw new Error(`Orders API error: ${response.status}`)
       }
@@ -209,8 +208,8 @@ const submitOrder = async () => {
       }))
     }
 
-    const response = await fetch('http://localhost:8080/api/orders', {
-      method: 'POST',
+const response = await fetch(`${API_BASE_URL}/api/orders`, {     
+   method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
@@ -872,8 +871,8 @@ function OrderPage({ app }) {
   const loadOrder = async () => {
     try {
       const response = await fetch(
-        `http://localhost:8080/api/orders/${orderId}`
-      )
+`${API_BASE_URL}/api/orders/${orderId}`    
+  )
 
       if (!response.ok) {
         throw new Error('Unable to load order from the server.')
@@ -1106,8 +1105,8 @@ function OrderHistoryPage({ app }) {
 
   const fetchOrders = async () => {
     try {
-      const response = await fetch('http://localhost:8080/api/orders')
-      if (!response.ok) throw new Error(`Backend error: ${response.status}`)
+const response = await fetch(`${API_BASE_URL}/api/orders`)    
+  if (!response.ok) throw new Error(`Backend error: ${response.status}`)
 
       const data = await response.json()
 
@@ -1727,8 +1726,8 @@ const save = async (e) => {
 
     const response = await fetch(
       isEditing
-        ? `http://localhost:8080/api/dishes/${editing}`
-        : 'http://localhost:8080/api/dishes',
+         ? `${API_BASE_URL}/api/dishes/${editing}`
+         : `${API_BASE_URL}/api/dishes`,
       {
         method: isEditing ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1773,7 +1772,7 @@ const remove = async (d) => {
 
   try {
     const response = await fetch(
-      `http://localhost:8080/api/dishes/${d.id}`,
+      `${API_BASE_URL}/api/dishes/${d.id}`,
       { method: 'DELETE' }
     )
 
@@ -1851,7 +1850,7 @@ return (
                     onClick={async () => {
                       try {
                         const response = await fetch(
-                          `http://localhost:8080/api/dishes/${d.id}`,
+                          `${API_BASE_URL}/api/dishes/${d.id}`,
                           {
                             method: 'PUT',
                             headers: { 'Content-Type': 'application/json' },
@@ -2305,7 +2304,7 @@ function KitchenBoard({ app }) {
   const fetchOrders = async () => {
     try {
       const response = await fetch(
-        'http://localhost:8080/api/orders'
+        `${API_BASE_URL}/api/orders`
       )
 
       if (!response.ok) {
@@ -2363,7 +2362,7 @@ function KitchenBoard({ app }) {
   const updateStatus = async (orderId, status) => {
     try {
       const response = await fetch(
-        `http://localhost:8080/api/orders/${orderId}/status`,
+       `${API_BASE_URL}/api/orders/${orderId}/status`,
         {
           method: 'PUT',
           headers: {
