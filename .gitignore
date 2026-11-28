@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+_owner_auth_upgrade/
+_smartdine_feature_upgrade/
